@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue JS</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+  </head>
+  <body>
+    <div id="vue-app">
+      <button v-on:click.once="add(1)">Add a Year</button>
+      <button v-on:click="subtract(1)">Subtract a Year</button>
+      <button v-on:dblclick="add(10)">Add 10 Years</button>
+      <button v-on:dblclick="subtract(10)">Subtract -10 Years</button>
+      <h2>{{ greet('Morning') }}</h2>
+      <p>Job: {{ job }}</p>
+      <a v-bind:href="website">Rajabov</a>
+      <br />
+      <br />
+      <div id="canvas" v-on:mousemove="updateXY">{{ x }}, {{ y }}</div>
+      <br />
+      <br />
+      <a
+        v-on:click.prevent="click"
+        href="https://www.youtube.com/@RAJABOV-OFFICIAL"
+        >Rajabov YouTube</a
+      >
+      <br />
+      <br />
+      <h1>Keyboard Events</h1>
+      <label for="">Name:</label>
+      <input type="text" v-model="name" />
+      <span>{{ name}}</span>
+      <br />
+      <br />
+      <label style="padding-left: 10px" for="">Age:</label>
+      <input type="text" v-model="age" />
+      <span>{{ age }}</span>
+      <br />
+      <br />
+      <h1>Conditionals</h1>
+      <button v-on:click="error = !error">Toggle Error</button>
+      <button v-on:click="success = !success">Toggle Success</button>
+      <!-- <p v-if='error'>There has been an error</p>
+      <p v-else-if='success'>Whoo, success :)</p> -->
+      <p v-show="error">There has been an error</p>
+      <p v-show="success">Whoo, success :)</p>
+      <br />
+      <br />
+      <h1>Looping through lists</h1>
+      <ul>
+        <li v-for="character in characters">{{ character }}</li>
+      </ul>
+      <br />
+      <ul>
+        <li v-for="(ninja, index) in ninjas">
+          {{ index }} . {{ ninja.name }} - {{ ninja.age }}
+        </li>
+      </ul>
+      <template v-for="(ninja, index) in ninjas">
+        <h3>{{ index }} . {{ ninja.name}}</h3>
+        <p>{{ ninja.age}}</p>
+        <template v-for='ninja in ninjas'>
+          <div v-for='(val,key) in ninja'>
+            <p>{{ key}}  - {{ val }}</p>
+          </div>
+        </template>
+      </template>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
